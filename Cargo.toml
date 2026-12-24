@@ -1,0 +1,20 @@
+[package]
+name = "mmr"
+version = "0.1.0"
+edition = "2021"
+description = "A Merkle Mountain Range in the wanseob/solidity-mmr dialect — a Rust port of mmr-js, bit-for-bit pinned against the Solidity library by forge vectors."
+license = "MIT OR CC0-1.0"
+
+[dependencies]
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+[dev-dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+# The dialect's arithmetic is on untrusted sizes and positions. A wrapping
+# subtraction in a release build would produce a wrong proof silently; a
+# panic is the correct, loud failure. (See README "Arithmetic".)
+overflow-checks = true

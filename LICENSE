@@ -1,0 +1,21 @@
+MMR-JS LICENSE LAYER
+====================
+
+The dialect itself is a JavaScript port of wanseob/solidity-mmr:
+
+  The MIT License (MIT)
+  Copyright (c) 2019 Wanseob Lim
+  https://github.com/wanseob/solidity-mmr
+
+  The MIT text is reproduced in full in LICENSE-MMR (this directory). It
+  governs the ported dialect and this project as a derivative work — the
+  library is substantially his; see README.md's Credits for the honest
+  division of labor.
+
+This repository's own additions — the partial-proof functions
+(partialMountain, climbUpFromLeaf), the lazy leafAt(i) core, pack.js, the
+nets, vectors harness, and documentation — are dedicated to the public
+domain:
+
+  CC0 1.0 (Creative Commons Zero)
+  https://creativecommons.org/publicdomain/zero/1.0/
