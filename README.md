@@ -124,6 +124,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `mountain_height(size: u128) -> u32`
 - **Role:** the height of the tallest perfect mountain that fits in `size`
+- **Source:** [lib.rs:109](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L109)
   nodes.
 - **Practical use:** internal helper behind `height_at`; useful when
   reasoning about the size of a node's enclosing mountain.
@@ -131,6 +132,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `height_at(index: u128) -> u32`
 - **Role:** the height of the node at position `index` — leaves are 1, a
+- **Source:** [lib.rs:120](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L120)
   parent is one more than its children.
 - **Practical use:** the basic structural query; used by every other
   function and by any code that needs to know whether a position is a leaf
@@ -140,6 +142,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `get_children(index: u128) -> Result<(u128, u128), String>`
 - **Role:** the two child positions `(left, right)` of the parent at
+- **Source:** [lib.rs:144](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L144)
   `index`. `left = index − 2^(h−1)`, `right = index − 1`, where `h` is the
   parent's height. Errors on position 0 (see Arithmetic policy 3).
 - **Practical use:** walking a proof path; deciding which child is the
@@ -148,11 +151,13 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `is_leaf(index: u128) -> bool`
 - **Role:** true when `index` is a leaf position (height 1).
+- **Source:** [lib.rs:161](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L161)
 - **Practical use:** a convenience predicate; rarely needed directly.
 - **Tests:** covered through `partial_mountain`.
 
 #### `get_size(width: Width) -> u128`
 - **Role:** the total number of node positions in a tree holding `width`
+- **Source:** [lib.rs:167](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L167)
   leaves: `2·width − popcount(width)` (each peak's shared ancestry saves
   one slot).
 - **Practical use:** the size of the concept array; the prefix width from
@@ -162,12 +167,14 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `get_leaf_index(width: Width) -> u128`
 - **Role:** the node position of the leaf with 1-based ordinal `width`.
+- **Source:** [lib.rs:173](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L173)
 - **Practical use:** the position a proof starts from; `leafNode` in a
   serial blob is `get_leaf_index(window + 1)`.
 - **Tests:** `tests/vectors.rs`, `tests/tiers.rs` tier 2.
 
 #### `num_of_peaks(width: Width) -> u32`
 - **Role:** the number of peaks of a tree of `width` leaves — the
+- **Source:** [lib.rs:183](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L183)
   popcount of `width` (each set bit is one mountain).
 - **Practical use:** structural; the peak count is also the expected
   length of a `peaks` vector.
@@ -175,6 +182,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `get_peak_indexes(width: Width) -> Vec<u128>`
 - **Role:** the node positions of all peaks, leftmost first (the contract's
+- **Source:** [lib.rs:194](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L194)
   own order).
 - **Practical use:** the safe way to obtain peak positions (never from the
   fold walk); the positions against which a proof is assembled.
@@ -184,6 +192,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `hash_leaf(index: Pos, data_hash: &Hash) -> Hash`
 - **Role:** the leaf hash `keccak256(abi.encode(index, dataHash))`.
+- **Source:** [lib.rs:60](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L60)
 - **Practical use:** the first step of every proof; the position is mixed
   in so that a leaf hash cannot be moved to another position.
 - **Tests:** `tests/tiers.rs` tier 1 (positions 1..32 against the JS),
@@ -191,6 +200,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `hash_branch(index: Pos, left: &Hash, right: &Hash) -> Hash`
 - **Role:** the internal-node hash `keccak256(abi.encode(index, left,
+- **Source:** [lib.rs:69](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L69)
   right))`.
 - **Practical use:** folding a mountain; the position is mixed in so that a
   subtree cannot be moved to another position.
@@ -198,6 +208,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `peak_bagging(width: Width, peaks: &[Hash]) -> Hash`
 - **Role:** the root: `keccak256(abi.encode(size, keccak256(abi.encode(size,
+- **Source:** [lib.rs:80](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L80)
   peaks...))))` where `size = get_size(width)`.
 - **Practical use:** computing the tree's single root value from the peak
   list; a stored root can be checked against any reassembled peak list.
@@ -207,6 +218,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `partial_mountain(leaves: Leaves, ordinal: Width, peaks: Option<&[Hash]>) -> Result<Proof, String>`
 - **Role:** the proof producer. Rebuilds only the mountain containing
+- **Source:** [lib.rs:264](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L264)
   `ordinal` from the leaves and returns a `Proof { leaf_position,
   summit_position, summit_hash, siblings }`. Errors if the recomputed
   summit differs from the stored peak, rather than emitting a proof that
@@ -223,6 +235,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `climb_up_from_leaf(leaf_ordinal: Width, leaf_data_hash: &Hash, siblings: &[Hash]) -> (Hash, u128)`
 - **Role:** the independent re-verifier. Climbs from a leaf up a sibling
+- **Source:** [lib.rs:388](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L388)
   path (Solidity order) and returns the node it lands on and the position
   it lands at. It is the inverse of `partial_mountain`; verification is
   comparing that node with the claimed summit, then re-bagging.
@@ -235,6 +248,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `build_chunk(leaf_data: &[Hash], shift: u128) -> Result<Chunk, String>`
 - **Role:** fold a slice of leaf data as a standalone tree, with every
+- **Source:** [lib.rs:439](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L439)
   position argument shifted by `shift`. Returns a `Chunk { hashes, width,
   peaks, root }` where `hashes` maps local positions to hashes.
 - **Practical use:** the unit of parallel construction: a slice folded with
@@ -247,6 +261,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `merge_state(width: Width, peaks: &[Hash], summit: Hash, chunk_leaves: Width, base_shift: u128) -> Result<Merge, String>`
 - **Role:** graft one chunk's summit onto a running `(width, peaks)` state,
+- **Source:** [lib.rs:516](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L516)
   using the contract's own peak-update algebra (the summit plays the part
   of one oversized leaf). Returns a `Merge { new_root, new_width,
   new_peaks }`.
@@ -259,6 +274,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `decompose(width: Width) -> Vec<Width>`
 - **Role:** the power-of-two parts of `width`, largest first (its binary
+- **Source:** [lib.rs:586](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L586)
   expansion).
 - **Practical use:** the default part list of a parallel build; parts of
   this list automatically satisfy the alignment requirement.
@@ -266,6 +282,7 @@ covers it. Source links point into `src/lib.rs`.
 
 #### `pyramid_fold(leaf_data: &[Hash]) -> Result<Chunk, String>`
 - **Role:** the full bulk build in one call: decompose the width, fold each
+- **Source:** [lib.rs:603](https://github.com/kayagoban/mmr-rust/blob/master/src/lib.rs#L603)
   part with the appropriate shift, merge the parts in order. Returns a
   `Chunk`.
 - **Practical use:** the sequential reference for a parallel build;
