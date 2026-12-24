@@ -12,9 +12,15 @@ tiny-keccak = { version = "2", features = ["keccak"] }
 hex = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+proptest = "1"
 
 [profile.release]
 # The dialect's arithmetic is on untrusted sizes and positions. A wrapping
 # subtraction in a release build would produce a wrong proof silently; a
 # panic is the correct, loud failure. (See README "Arithmetic".)
+overflow-checks = true
+
+[profile.test]
+# Same guarantee for the test builds, independent of whatever a consumer's
+# workspace does to the release profile: overflow must be loud under test.
 overflow-checks = true
